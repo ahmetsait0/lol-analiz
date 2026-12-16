@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --hextech-bg-primary: #091428;
+  --hextech-bg-secondary: #0a1428;
+  --hextech-surface: #0f1d33;
+  --hextech-surface-elevated: #142540;
+  --hextech-border: #1e2d44;
+  --hextech-gold-muted: #785a28;
+  --hextech-gold: #c89b3c;
+  --hextech-gold-bright: #dfb75a;
+  --hextech-cream: #f0e6d2;
+  --hextech-muted: #8c9ab0;
+  --hextech-win: #0ac8b9;
+  --hextech-loss: #e84057;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--hextech-bg-primary);
+  --color-foreground: var(--hextech-cream);
+  --color-hextech-bg: var(--hextech-bg-primary);
+  --color-hextech-bg-deep: var(--hextech-bg-secondary);
+  --color-hextech-surface: var(--hextech-surface);
+  --color-hextech-elevated: var(--hextech-surface-elevated);
+  --color-hextech-border: var(--hextech-border);
+  --color-hextech-gold-muted: var(--hextech-gold-muted);
+  --color-hextech-gold: var(--hextech-gold);
+  --color-hextech-gold-bright: var(--hextech-gold-bright);
+  --color-hextech-cream: var(--hextech-cream);
+  --color-hextech-muted: var(--hextech-muted);
+  --color-hextech-win: var(--hextech-win);
+  --color-hextech-loss: var(--hextech-loss);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--hextech-bg-primary);
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -8%, rgba(200, 155, 60, 0.11), transparent 70%),
+    radial-gradient(ellipse 65% 40% at 85% 10%, rgba(10, 200, 185, 0.06), transparent 65%),
+    linear-gradient(180deg, #091428 0%, #0a1428 55%, #070f1f 100%);
+  background-attachment: fixed;
+  color: var(--hextech-cream);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.hextech-card {
+  background-color: rgba(15, 29, 51, 0.86);
+  border: 1px solid #1e2d44;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 12px 32px -12px rgba(2, 8, 20, 0.72),
+    inset 0 1px 0 rgba(240, 230, 210, 0.04);
+}
+
+.hextech-gold-frame {
+  background: linear-gradient(180deg, rgba(18, 34, 60, 0.94) 0%, rgba(15, 29, 51, 0.92) 100%);
+  border: 1px solid rgba(200, 155, 60, 0.35);
+  box-shadow:
+    0 18px 42px -16px rgba(2, 8, 20, 0.85),
+    inset 0 1px 0 rgba(223, 183, 90, 0.12);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091428;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2d44;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c4160;
 }
