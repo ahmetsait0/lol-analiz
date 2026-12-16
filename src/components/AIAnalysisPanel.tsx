@@ -195,18 +195,38 @@ export function AIAnalysisPanel({
         body: JSON.stringify({ match, mode, forceRefresh }),
       });
 
-      const data = (await res.json()) as {
-        analysis?: ZeitnotAnalysis;
-        error?: string;
-      };
+      const rawText = await res.text();
+      let data: { analysis?: ZeitnotAnalysis; error?: string } | null = null;
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText) as {
+            analysis?: ZeitnotAnalysis;
+            error?: string;
+          };
+        } catch {
+          data = null;
+        }
+      }
 
       if (reqId !== requestSeqRef.current) return;
 
-      if (!res.ok || !data.analysis) {
-        setError(
-          data.error ??
-            "Zeitnot Baba şu an yanıt veremedi. Lütfen tekrar dene.",
-        );
+      if (!res.ok) {
+        if (data?.error) {
+          setError(data.error);
+        } else if (res.status === 504) {
+          setError(
+            "Analiz isteği sunucu zaman aşımına uğradı (504). Lütfen tekrar dene.",
+          );
+        } else {
+          setError(
+            `Sunucu beklenmeyen bir yanıt döndürdü (HTTP ${res.status}). Lütfen tekrar dene.`,
+          );
+        }
+        return;
+      }
+
+      if (!data?.analysis) {
+        setError("Zeitnot Baba yanıtı çözümlenemedi. Lütfen tekrar dene.");
         return;
       }
 
@@ -443,7 +463,7 @@ export function AIAnalysisPanel({
                   </span>
                 </span>
                 <span className="rounded-md border border-[#C89B3C]/35 bg-[#C89B3C]/10 px-2.5 py-0.5 text-xs font-semibold text-[#DFB75A]">
-                  Gemini 2.5 Flash • Zeitnot Baba
+                  Gemini Flash • Zeitnot Baba
                 </span>
               </div>
 
